@@ -1,0 +1,9 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#f8f9fa"/>
+  <rect x="50" y="80" width="300" height="140" fill="#e9ecef" stroke="#dee2e6" stroke-width="2"/>
+  <rect x="80" y="100" width="100" height="60" fill="#28a745" opacity="0.3"/>
+  <rect x="220" y="100" width="100" height="60" fill="#dc3545" opacity="0.3"/>
+  <text x="200" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#6c757d">Bedroom</text>
+  <text x="200" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#6c757d">Presidential Suite</text>
+  <text x="200" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">King Size Bed</text>
+</svg>

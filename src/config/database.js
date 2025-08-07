@@ -1,0 +1,45 @@
+const { Sequelize } = require('sequelize');
+require('dotenv').config();
+
+const sequelize = new Sequelize({
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT || 3306,
+  database: process.env.DB_NAME || 'hotel_management',
+  username: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || 'password',
+  dialect: 'mysql',
+  logging: process.env.NODE_ENV === 'development' ? console.log : false,
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000
+  },
+  define: {
+    timestamps: true,
+    underscored: false,
+    freezeTableName: false
+  },
+  retry: {
+    max: 3
+  }
+});
+
+// Test database connection
+const testConnection = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('✅ MySQL database connection established successfully.');
+    return true;
+  } catch (error) {
+    console.error('❌ Unable to connect to the MySQL database:', error.message);
+    console.error('🔧 Please ensure MySQL is running and credentials are correct.');
+    console.error('📝 Check your .env file for database configuration.');
+    return false;
+  }
+};
+
+module.exports = {
+  sequelize,
+  testConnection
+};
